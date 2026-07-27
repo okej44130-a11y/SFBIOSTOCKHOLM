@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="description" content="SF Biograf Stockholm — en exklusiv filmupplevelse i hjärtat av Stockholm. Moderna salonger, bekväma stolar och hög ljud- och bildkvalitet."/>
+<title>SF Biograf Stockholm</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --bg: #0e0f13;
+    --bg-deep: #090a0d;
+    --card: #1b1d24;
+    --card-line: #2b2e37;
+    --gold: #c9a15a;
+    --gold-bright: #f0c77a;
+    --burgundy: #6b2737;
+    --ivory: #ede7da;
+    --muted: #8f8d87;
+    --font-display: "Cormorant Garamond", serif;
+    --font-body: "Inter", sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ivory);
+    font-family:var(--font-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+
+  :focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;}
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:linear-gradient(to bottom, rgba(9,10,13,.92), rgba(9,10,13,.75));
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(201,161,90,.18);
+  }
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;max-width:1180px;margin:0 auto;
+  }
+  .brand{
+    font-family:var(--font-display);
+    font-size:1.35rem;letter-spacing:.06em;
+    color:var(--ivory);font-weight:600;
+  }
+  .brand span{color:var(--gold);}
+  nav.links{display:flex;gap:34px;font-size:.86rem;letter-spacing:.03em;color:var(--muted);}
+  nav.links a:hover{color:var(--gold-bright);}
+  .btn-ticket{
+    border:1px solid var(--gold);
+    padding:9px 20px;border-radius:2px;
+    font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--gold-bright);transition:.25s;
+  }
+  .btn-ticket:hover{background:var(--gold);color:var(--bg-deep);}
+  .nav-toggle{display:none;}
+
+  /* ---------- HERO / MARQUEE SIGNATURE ---------- */
+  .hero{
+    position:relative;
+    padding:180px 28px 120px;
+    text-align:center;
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(107,39,55,.35), transparent 60%),
+      linear-gradient(180deg, var(--bg-deep), var(--bg) 70%);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;inset:0;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 1px, transparent 1px 48px);
+    pointer-events:none;
+  }
+  .marquee{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:6px;
+    margin-bottom:34px;
+  }
+  .marquee .tile{
+    width:44px;height:56px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--bg-deep);
+    border:1px solid var(--card-line);
+    border-radius:4px;
+    font-family:var(--font-display);
+    font-weight:600;font-size:1.6rem;
+    color:var(--gold-bright);
+    box-shadow: inset 0 0 8px rgba(240,199,122,.15);
+    position:relative;
+  }
+  .marquee .tile::after{
+    content:"";
+    position:absolute;top:5px;right:5px;
+    width:4px;height:4px;border-radius:50%;
+    background:var(--gold-bright);
+    box-shadow:0 0 6px 1px var(--gold-bright);
+    animation: bulb 3.2s ease-in-out infinite;
+  }
+  .marquee .tile:nth-child(odd)::after{animation-delay:.4s;}
+  .marquee .tile.gap{background:transparent;border:none;width:16px;box-shadow:none;}
+  @media (prefers-reduced-motion: reduce){
+    .marquee .tile::after{animation:none;}
+  }
+  @keyframes bulb{
+    0%,100%{opacity:.35;}
+    50%{opacity:1;}
+  }
+  .hero h1{
+    font-family:var(--font-display);
+    font-style:italic;font-weight:500;
+    font-size:clamp(1.6rem, 3vw, 2.4rem);
+    color:var(--ivory);
+    max-width:640px;margin:0 auto 36px;
+  }
+  .hero-ctas{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--gold);color:var(--bg-deep);
+    padding:14px 30px;border-radius:2px;
+    font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;font-weight:500;
+    transition:.25s;
+  }
+  .btn-primary:hover{background:var(--gold-bright);}
+  .btn-outline{
+    border:1px solid var(--card-line);
+    color:var(--muted);
+    padding:14px 30px;border-radius:2px;
+    font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;
+    transition:.25s;
+  }
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold-bright);}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:96px 0;}
+  .eyebrow{
+    font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:14px;display:block;
+  }
+  h2.section-title{
+    font-family:var(--font-display);font-weight:600;
+    font-size:clamp(1.8rem, 3vw, 2.6rem);
+    max-width:560px;
+  }
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    gap:24px;margin-bottom:52px;flex-wrap:wrap;
+  }
+  .section-head p{color:var(--muted);max-width:360px;font-size:.95rem;}
+
+  /* ---------- NU PÅ BIO (films) ---------- */
+  .films{
+    display:grid;grid-template-columns:repeat(4, 1fr);gap:22px;
+  }
+  .film-card{
+    background:var(--card);
+    border:1px solid var(--card-line);
+    border-radius:3px;overflow:hidden;
+    transition:transform .3s, border-color .3s;
+  }
+  .film-card:hover{transform:translateY(-4px);border-color:var(--gold);}
+  .poster{
+    height:220px;
+    background:linear-gradient(160deg, var(--burgundy), var(--bg-deep));
+    display:flex;align-items:flex-end;padding:14px;
+    position:relative;
+  }
+  .poster .tag{
+    font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--gold-bright);border:1px solid var(--gold-bright);
+    padding:3px 8px;border-radius:2px;
+  }
+  .film-body{padding:18px;}
+  .film-body h3{
+    font-family:var(--font-display);font-weight:600;font-size:1.2rem;margin-bottom:4px;
+  }
+  .film-body .meta{color:var(--muted);font-size:.8rem;margin-bottom:14px;}
+  .showtimes{display:flex;gap:8px;flex-wrap:wrap;}
+  .showtimes span{
+    font-size:.78rem;border:1px solid var(--card-line);
+    padding:4px 9px;border-radius:2px;color:var(--ivory);
+  }
+
+  /* ---------- SALONGER ---------- */
+  .rooms{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  }
+  .room-card{
+    background:var(--bg-deep);
+    border:1px solid var(--card-line);
+    padding:34px 28px;border-radius:3px;
+    position:relative;
+  }
+  .room-card .glyph{
+    width:34px;height:34px;margin-bottom:22px;
+    border:1px solid var(--gold);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gold-bright);font-family:var(--font-display);font-style:italic;
+  }
+  .room-card h3{font-family:var(--font-display);font-weight:600;font-size:1.35rem;margin-bottom:10px;}
+  .room-card p{color:var(--muted);font-size:.92rem;}
+
+  /* ---------- BILJETTER ---------- */
+  .tickets{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+    border:1px solid var(--card-line);border-radius:4px;overflow:hidden;
+  }
+  .ticket{
+    padding:40px 32px;
+    border-right:1px dashed var(--card-line);
+    position:relative;
+  }
+  .ticket:last-child{border-right:none;}
+  .ticket::before,.ticket::after{
+    content:"";position:absolute;width:16px;height:16px;
+    background:var(--bg);border-radius:50%;
+    top:50%;transform:translateY(-50%);
+  }
+  .ticket::before{left:-8px;}
+  .ticket::after{right:-8px;}
+  .ticket:first-child::before,.ticket:last-child::after{display:none;}
+  .ticket .price{
+    font-family:var(--font-display);font-weight:600;
+    font-size:2.4rem;color:var(--gold-bright);margin:10px 0 6px;
+  }
+  .ticket h4{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+  .ticket p{font-size:.88rem;color:var(--muted);margin-top:12px;}
+
+  /* ---------- BESÖK OSS ---------- */
+  .visit{
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;
+  }
+  .visit dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;margin-top:28px;}
+  .visit dt{color:var(--muted);font-size:.85rem;}
+  .visit dd{font-size:.95rem;}
+  .map-block{
+    height:340px;border-radius:4px;
+    background:
+      repeating-linear-gradient(0deg, rgba(201,161,90,.06) 0 1px, transparent 1px 26px),
+      repeating-linear-gradient(90deg, rgba(201,161,90,.06) 0 1px, transparent 1px 26px),
+      var(--bg-deep);
+    border:1px solid var(--card-line);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--muted);font-size:.85rem;letter-spacing:.05em;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--card-line);
+    padding:56px 0 40px;
+    text-align:center;
+  }
+  footer .brand{display:block;margin-bottom:10px;}
+  footer p{color:var(--muted);font-size:.82rem;}
+
+  @media (max-width: 980px){
+    .films{grid-template-columns:repeat(2,1fr);}
+    .rooms{grid-template-columns:1fr;}
+    .tickets{grid-template-columns:1fr;}
+    .ticket{border-right:none;border-bottom:1px dashed var(--card-line);}
+    .ticket:last-child{border-bottom:none;}
+    .visit{grid-template-columns:1fr;}
+    nav.links{display:none;}
+  }
+  @media (max-width: 560px){
+    .films{grid-template-columns:1fr;}
+    .marquee .tile{width:30px;height:40px;font-size:1.1rem;}
+    .hero{padding:150px 20px 90px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-inner">
+    <div class="brand">SF <span>Biograf</span> Stockholm</div>
+    <nav class="links">
+      <a href="#program">Nu på bio</a>
+      <a href="#salonger">Salongerna</a>
+      <a href="#biljetter">Biljetter</a>
+      <a href="#besok">Besök oss</a>
+    </nav>
+    <a class="btn-ticket" href="#program">Boka biljett</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="marquee" aria-hidden="true">
+      <div class="tile">S</div>
+      <div class="tile">F</div>
+      <div class="tile gap"></div>
+      <div class="tile">B</div>
+      <div class="tile">I</div>
+      <div class="tile">O</div>
+      <div class="tile">G</div>
+      <div class="tile">R</div>
+      <div class="tile">A</div>
+      <div class="tile">F</div>
+    </div>
+    <h1>En stillhet före förställningen. Sedan mörkret, ljuset och tre timmar som inte är dina egna.</h1>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="#program">Se dagens program</a>
+      <a class="btn-outline" href="#salonger">Utforska salongerna</a>
+    </div>
+  </section>
+
+  <section id="program">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Nu på bio</span>
+          <h2 class="section-title">Sju salonger, ett program varje kväll</h2>
+        </div>
+        <p>Ett urval av kvällens visningar. Fullständigt program och biljetter finns i bokningen.</p>
+      </div>
+
+      <div class="films">
+        <article class="film-card">
+          <div class="poster"><span class="tag">Drama</span></div>
+          <div class="film-body">
+            <h3>Vinterträdgården</h3>
+            <p class="meta">2h 14min · Från 15 år</p>
+            <div class="showtimes"><span>17:30</span><span>20:15</span></div>
+          </div>
+        </article>
+        <article class="film-card">
+          <div class="poster"><span class="tag">Thriller</span></div>
+          <div class="film-body">
+            <h3>Sista tåget norrut</h3>
+            <p class="meta">1h 58min · Från 15 år</p>
+            <div class="showtimes"><span>18:00</span><span>21:00</span></div>
+          </div>
+        </article>
+        <article class="film-card">
+          <div class="poster"><span class="tag">Komedi</span></div>
+          <div class="film-body">
+            <h3>Alla mina grannar</h3>
+            <p class="meta">1h 42min · Från 11 år</p>
+            <div class="showtimes"><span>16:45</span><span>19:20</span></div>
+          </div>
+        </article>
+        <article class="film-card">
+          <div class="poster"><span class="tag">Dokumentär</span></div>
+          <div class="film-body">
+            <h3>Ljuset över Saltsjön</h3>
+            <p class="meta">1h 33min · Barntillåten</p>
+            <div class="showtimes"><span>15:30</span><span>18:10</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="salonger">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Salongerna</span>
+          <h2 class="section-title">Varje salong har sin egen karaktär</h2>
+        </div>
+        <p>Från den intima klubbkänslan till den stora duken. Välj den upplevelse som passar filmen.</p>
+      </div>
+
+      <div class="rooms">
+        <div class="room-card">
+          <div class="glyph">G</div>
+          <h3>Guldsalongen</h3>
+          <p>Vår största salong med lutande golv och en 18 meter bred duk. Fällbara skinnfåtöljer och extra benutrymme på varje rad.</p>
+        </div>
+        <div class="room-card">
+          <div class="glyph">V</div>
+          <h3>Velvetsalongen</h3>
+          <p>Klädd i tung, mörkröd sammet med endast 64 platser. Byggd för dramat och den långsamma filmen, utan distraktion.</p>
+        </div>
+        <div class="room-card">
+          <div class="glyph">N</div>
+          <h3>Studio Noir</h3>
+          <p>Vår minsta scen, tänkt för kortfilm, filmklubb och samtal efter visningen. Justerbar belysning för panelsamtal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="biljetter">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Biljetter</span>
+          <h2 class="section-title">Enkel prissättning, inga överraskningar</h2>
+        </div>
+        <p>Samma pris i alla salonger, oavsett film eller tid.</p>
+      </div>
+
+      <div class="tickets">
+        <div class="ticket">
+          <h4>Ordinarie</h4>
+          <div class="price">169 kr</div>
+          <p>Gäller vuxna, alla föreställningar och salonger.</p>
+        </div>
+        <div class="ticket">
+          <h4>Student &amp; senior</h4>
+          <div class="price">139 kr</div>
+          <p>Giltig legitimation eller studentkort visas vid entré.</p>
+        </div>
+        <div class="ticket">
+          <h4>Barn t.o.m. 12 år</h4>
+          <div class="price">99 kr</div>
+          <p>Gäller barntillåtna föreställningar, alla salonger.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="besok">
+    <div class="wrap">
+      <div class="visit">
+        <div>
+          <span class="eyebrow">Besök oss</span>
+          <h2 class="section-title">Mitt i city, öppet varje kväll</h2>
+          <dl>
+            <dt>Adress</dt><dd>Kungsgatan 12, 111 43 Stockholm</dd>
+            <dt>Öppettider</dt><dd>Mån–sön 15:00–00:30</dd>
+            <dt>Kommunikation</dt><dd>T-Hötorget, 4 minuters promenad</dd>
+            <dt>Bokning</dt><dd>Via appen eller i kassan från 60 minuter före visning</dd>
+          </dl>
+        </div>
+        <div class="map-block">Karta visas vid publicering</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">SF <span style="color:var(--gold)">Biograf</span> Stockholm</span>
+    <p>© 2026 SF Biograf Stockholm. Alla visningstider kan ändras.</p>
+  </div>
+</footer>
+
+</body>
+</html>
